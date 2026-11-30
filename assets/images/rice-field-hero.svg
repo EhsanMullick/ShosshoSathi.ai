@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DDF0E4"/>
+      <stop offset="60%" stop-color="#F7F8F3"/>
+      <stop offset="100%" stop-color="#FFF5D6"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#F5B041"/>
+    </linearGradient>
+    <linearGradient id="hill1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2D704D"/>
+      <stop offset="100%" stop-color="#174B35"/>
+    </linearGradient>
+    <linearGradient id="field1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4DA36C"/>
+      <stop offset="100%" stop-color="#2B6E47"/>
+    </linearGradient>
+    <linearGradient id="field2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3A8B58"/>
+      <stop offset="100%" stop-color="#174B35"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1200" height="420" fill="url(#sky)"/>
+  <!-- Morning Sun -->
+  <circle cx="960" cy="115" r="52" fill="url(#sun)" opacity="0.9"/>
+  <circle cx="960" cy="115" r="78" fill="#FFE082" opacity="0.22"/>
+
+  <!-- Distant Village Tree Line -->
+  <path d="M0,225 Q120,185 240,210 T480,205 T720,215 T960,195 T1200,215 L1200,260 L0,260 Z" fill="#9BC9AC" opacity="0.55"/>
+
+  <!-- Midground Paddy Terraces -->
+  <path d="M0,245 Q300,220 600,242 T1200,235 L1200,420 L0,420 Z" fill="url(#field1)"/>
+  <path d="M0,295 Q360,265 720,290 T1200,280 L1200,420 L0,420 Z" fill="url(#field2)"/>
+
+  <!-- Paddy Bunds (Ail) -->
+  <path d="M0,295 Q360,265 720,290 T1200,280" fill="none" stroke="#DCE8C6" stroke-width="5" opacity="0.75"/>
+  <path d="M0,350 Q420,325 840,348 T1200,338" fill="none" stroke="#C8DCAC" stroke-width="4" opacity="0.6"/>
+
+  <!-- Stylized Rice Stalks Foreground Left -->
+  <g stroke="#103827" stroke-width="3" fill="none" opacity="0.65">
+    <path d="M90,420 Q100,330 130,275"/>
+    <path d="M105,420 Q120,340 160,290"/>
+    <path d="M125,420 Q135,345 110,285"/>
+    <path d="M210,420 Q220,345 250,300"/>
+    <path d="M230,420 Q245,355 215,310"/>
+  </g>
+  <!-- Golden Rice Panicles -->
+  <g fill="#E9C46A" opacity="0.85">
+    <ellipse cx="132" cy="272" rx="5" ry="12" transform="rotate(22 132 272)"/>
+    <ellipse cx="162" cy="288" rx="5" ry="11" transform="rotate(28 162 288)"/>
+    <ellipse cx="109" cy="282" rx="4.5" ry="11" transform="rotate(-15 109 282)"/>
+    <ellipse cx="252" cy="298" rx="4.5" ry="10" transform="rotate(24 252 298)"/>
+  </g>
+</svg>
