@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShosshoSathi AI (Krishi AI) — Smarter Farming, Better Decisions</title>
+  <link rel="icon" type="image/png" href="assets/images/logo.png" />
+  <meta name="description" content="ShosshoSathi AI (Krishi AI) — Bangla-first digital farming assistant for small-scale rice farmers in Bangladesh." />
+
+  <!-- Typography: Inter + Noto Sans Bengali -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js for Market Intelligence -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Entrance Splash Animation -->
+  <div id="introSplash" class="intro-splash" aria-hidden="true">
+    <div class="intro-card">
+      <div class="intro-logo-wrap">
+        <img src="assets/images/logo.png" alt="ShosshoSathi AI Logo" />
+      </div>
+      <div class="intro-title">ShosshoSathi AI · শস্যসাথী AI</div>
+      <div class="intro-sub">Smarter Farming, Better Decisions · স্মার্ট কৃষি, উন্নত ভবিষ্যৎ</div>
+      <div class="intro-progress">
+        <div class="intro-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand" data-nav="dashboard">
+          <div class="brand-logo" aria-hidden="true">
+            <img src="assets/images/logo.png" alt="ShosshoSathi AI Logo" class="brand-logo-img" />
+          </div>
+          <div class="brand-text">
+            <span class="brand-name" data-i18n="brandName">শস্যসাথী AI</span>
+            <span class="brand-sub" data-i18n="brandSub">Krishi AI · স্মার্ট কৃষি</span>
+          </div>
+        </a>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Close Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-label" data-i18n="navGroupMain">প্রধান মেনু</div>
+        <button class="nav-item active" data-screen="dashboard">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span data-i18n="navDashboard">কৃষক ড্যাশবোর্ড</span>
+        </button>
+        <button class="nav-item" data-screen="doctor">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M12 8c-2.5 2-4 4.2-4 6a4 4 0 0 0 8 0c0-1.8-1.5-4-4-6Z"/></svg>
+          <span data-i18n="navDoctor">AI ধান ডাক্তার</span>
+        </button>
+        <button class="nav-item" data-screen="calendar">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span data-i18n="navCalendar">স্মার্ট ধান ক্যালেন্ডার</span>
+        </button>
+        <button class="nav-item" data-screen="market">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span data-i18n="navMarket">বাজার তথ্য (Market)</span>
+        </button>
+
+        <div class="nav-group-label" data-i18n="navGroupTools">সিদ্ধান্ত ও হিসাব টুলস</div>
+        <button class="nav-item" data-screen="harvest">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+          <span data-i18n="navHarvest">হার্ভেস্টশিল্ড (HarvestShield)</span>
+        </button>
+        <button class="nav-item" data-screen="radar">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          <span data-i18n="navRadar">ফসল ঝুঁকি রাডার</span>
+        </button>
+        <button class="nav-item" data-screen="profit">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/></svg>
+          <span data-i18n="navProfit">লাভ-ক্ষতি ক্যালকুলেটর</span>
+        </button>
+
+        <div class="nav-group-label" data-i18n="navGroupAccount">পরিচিতি ও সহায়ক</div>
+        <button class="nav-item" data-screen="assistant">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span data-i18n="navAssistant">বাংলা কৃষি সহায়ক</span>
+        </button>
+        <button class="nav-item" data-screen="passport">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h3M15 12h3M7 16h10"/></svg>
+          <span data-i18n="navPassport">ডিজিটাল ফার্ম পাসপোর্ট</span>
+        </button>
+        <button class="nav-item" data-screen="profile">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span data-i18n="navProfile">কৃষক প্রোফাইল</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="startup-card">
+          <div class="startup-pill" data-i18n="startupBadgeTitle">B2B2C কৃষি প্রযুক্তি</div>
+          <p data-i18n="startupBadgeDesc">ক্ষুদ্র কৃষক, এনজিও ও কৃষি সম্প্রসারণ কর্মীদের জন্য সমন্বিত প্ল্যাটফর্ম।</p>
+        </div>
+        <div id="sidebarFarmerCard" class="sidebar-farmer">
+          <div class="farmer-avatar" id="sidebarAvatar">র</div>
+          <div class="farmer-meta">
+            <div class="farmer-name" id="sidebarFarmerName">মোঃ রফিকুল ইসলাম</div>
+            <div class="farmer-loc" id="sidebarFarmerLoc">শেরপুর, বগুড়া</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Bangladesh Flag Stripe -->
+      <div class="bd-flag-stripe" aria-hidden="true"></div>
+
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="icon-btn mobile-only" aria-label="Open Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div>
+            <h1 id="topbarTitle" class="topbar-title" data-i18n="navDashboard">কৃষক ড্যাশবোর্ড</h1>
+            <p class="topbar-tagline" data-i18n="tagline">স্মার্ট কৃষি, উন্নত ভবিষ্যৎ।</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="demo-chip" data-i18n="demoBadge">ডেমো ডাটা</span>
+          <button id="langToggleBtn" class="btn btn-outline btn-sm" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span data-i18n="langToggleLabel">English</span>
+          </button>
+          <button id="topbarScanBtn" class="btn btn-primary btn-sm" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8c-2.5 2-4 4.2-4 6a4 4 0 0 0 8 0c0-1.8-1.5-4-4-6Z"/></svg>
+            <span data-i18n="quickScanBtn">পাতা পরীক্ষা করুন</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Demo Disclaimer Strip -->
+      <div class="demo-strip" role="note">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <span data-i18n="demoBannerText">প্রদর্শিত আবহাওয়া, বাজারদর ও রোগ শনাক্তকরণ নমুনা (ডেমো) ডাটার ওপর ভিত্তি করে তৈরি। চূড়ান্ত সিদ্ধান্তের জন্য স্থানীয় কৃষি কর্মকর্তার পরামর্শ নিন।</span>
+      </div>
+
+      <!-- Screen Container -->
+      <main class="content-area">
+        <section id="screen-dashboard" class="screen active" aria-labelledby="topbarTitle"></section>
+        <section id="screen-doctor" class="screen" hidden></section>
+        <section id="screen-calendar" class="screen" hidden></section>
+        <section id="screen-market" class="screen" hidden></section>
+        <section id="screen-harvest" class="screen" hidden></section>
+        <section id="screen-radar" class="screen" hidden></section>
+        <section id="screen-profit" class="screen" hidden></section>
+        <section id="screen-passport" class="screen" hidden></section>
+        <section id="screen-assistant" class="screen" hidden></section>
+        <section id="screen-profile" class="screen" hidden></section>
+      </main>
+
+      <!-- Developer Credit Footer -->
+      <footer class="app-footer">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img src="assets/images/logo.png" alt="ShosshoSathi AI Logo" style="width:44px; height:34px; border-radius:8px; object-fit:contain; background:#fff; padding:2px; border:1px solid var(--border-color);" />
+          <div>
+            <strong style="color:var(--green-900);">ShosshoSathi AI (Krishi AI)</strong> — <span data-i18n="tagline">স্মার্ট কৃষি, উন্নত ভবিষ্যৎ।</span>
+          </div>
+        </div>
+        <div class="developer-credit" data-i18n="developedBy">
+          Developed by Ehsan Mullick
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Add Calendar Activity Modal -->
+  <div id="taskModal" class="modal" hidden aria-modal="true" role="dialog">
+    <div class="modal-backdrop" id="taskModalBackdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 data-i18n="modalAddTitle">নতুন কৃষি কার্যক্রম যোগ করুন</h3>
+        <button id="closeTaskModalBtn" class="icon-btn" type="button" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="addTaskForm" class="modal-body">
+        <div class="form-group">
+          <label for="taskTitleInput" data-i18n="labelTaskTitle">কাজের শিরোনাম</label>
+          <input id="taskTitleInput" type="text" required />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="taskCategoryInput" data-i18n="labelTaskCategory">ধরন</label>
+            <select id="taskCategoryInput">
+              <option value="fertilizer" data-i18n="catFertilizer">সার প্রয়োগ</option>
+              <option value="irrigation" data-i18n="catIrrigation">সেচ ব্যবস্থাপনা</option>
+              <option value="weed" data-i18n="catWeed">আগাছা দমন</option>
+              <option value="inspection" data-i18n="catInspection">মাঠ পরিদর্শন</option>
+              <option value="harvest" data-i18n="catHarvest">ফসল কাটার প্রস্তুতি</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="taskDateInput" data-i18n="labelTaskDate">তারিখ</label>
+            <input id="taskDateInput" type="date" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="taskNoteInput" data-i18n="labelTaskNote">বিবরণ / নোট</label>
+          <textarea id="taskNoteInput" rows="2"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="cancelTaskModalBtn" class="btn btn-outline" data-i18n="cancelBtn">বাতিল</button>
+          <button type="submit" class="btn btn-primary" data-i18n="saveTaskBtn">সংরক্ষণ করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts (ordered cleanly, no build step required) -->
+  <script src="js/translations.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/crop-doctor.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/market.js"></script>
+  <script src="js/harvest-shield.js"></script>
+  <script src="js/risk-radar.js"></script>
+  <script src="js/profit-calculator.js"></script>
+  <script src="js/farm-passport.js"></script>
+  <script src="js/assistant.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
